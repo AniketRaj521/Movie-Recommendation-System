@@ -42,8 +42,16 @@ h1{
 # ==========================
 # Load Files
 # ==========================
+import pandas as pd
+from sklearn.metrics.pairwise import cosine_similarity
+from sklearn.feature_extraction.text import CountVectorizer
+
 movies = pickle.load(open("movies.pkl","rb"))
-similarity = pickle.load(open("similarity.pkl","rb"))
+
+cv = CountVectorizer(max_features=5000, stop_words="english")
+vectors = cv.fit_transform(movies["tags"]).toarray()
+
+similarity = cosine_similarity(vectors)
 
 # ==========================
 # Fetch Poster
